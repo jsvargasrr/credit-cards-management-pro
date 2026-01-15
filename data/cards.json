@@ -1,0 +1,59 @@
+{
+  "cards": [
+    {
+      "id": "card-001",
+      "userId": "user-001",
+      "alias": "Tarjeta Principal",
+      "brand": 1,
+      "brandName": "Visa",
+      "last4": "4532",
+      "creditLimit": 15000,
+      "availableCredit": 12500,
+      "status": 1,
+      "statusName": "Active",
+      "expiryMonth": 12,
+      "expiryYear": 2027,
+      "createdAt": "2024-01-15T10:30:00Z"
+    },
+    {
+      "id": "card-002",
+      "userId": "user-001",
+      "alias": "Compras Online",
+      "brand": 2,
+      "brandName": "Mastercard",
+      "last4": "8901",
+      "creditLimit": 10000,
+      "availableCredit": 7500,
+      "status": 1,
+      "statusName": "Active",
+      "expiryMonth": 6,
+      "expiryYear": 2026,
+      "createdAt": "2024-03-20T14:15:00Z"
+    },
+    {
+      "id": "card-003",
+      "userId": "user-001",
+      "alias": "Emergencias",
+      "brand": 1,
+      "brandName": "Visa",
+      "last4": "2345",
+      "creditLimit": 5000,
+      "availableCredit": 5000,
+      "status": 2,
+      "statusName": "Blocked",
+      "expiryMonth": 9,
+      "expiryYear": 2025,
+      "createdAt": "2024-05-10T09:00:00Z"
+    }
+  ],
+  "metadata": {
+    "brandCodes": {
+      "1": "Visa",
+      "2": "Mastercard"
+    },
+    "statusCodes": {
+      "1": "Active",
+      "2": "Blocked"
+    }
+  }
+}

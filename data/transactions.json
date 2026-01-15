@@ -1,0 +1,86 @@
+{
+  "transactions": [
+    {
+      "id": "txn-001",
+      "cardId": "card-001",
+      "userId": "user-001",
+      "amount": 1500.00,
+      "description": "Pago de servicios - Electricidad",
+      "status": 1,
+      "statusName": "Approved",
+      "createdAt": "2026-01-15T10:30:00Z",
+      "card": {
+        "id": "card-001",
+        "last4": "4532",
+        "brand": 1
+      }
+    },
+    {
+      "id": "txn-002",
+      "cardId": "card-002",
+      "userId": "user-001",
+      "amount": 250.50,
+      "description": "Compra en Amazon",
+      "status": 1,
+      "statusName": "Approved",
+      "createdAt": "2026-01-14T15:45:00Z",
+      "card": {
+        "id": "card-002",
+        "last4": "8901",
+        "brand": 2
+      }
+    },
+    {
+      "id": "txn-003",
+      "cardId": "card-003",
+      "userId": "user-001",
+      "amount": 500.00,
+      "description": "Intento de compra",
+      "status": 2,
+      "statusName": "Declined",
+      "declineReason": "Tarjeta bloqueada",
+      "createdAt": "2026-01-13T09:20:00Z",
+      "card": {
+        "id": "card-003",
+        "last4": "2345",
+        "brand": 1
+      }
+    },
+    {
+      "id": "txn-004",
+      "cardId": "card-001",
+      "userId": "user-001",
+      "amount": 89.99,
+      "description": "Netflix - Suscripcion mensual",
+      "status": 1,
+      "statusName": "Approved",
+      "createdAt": "2026-01-10T00:00:00Z",
+      "card": {
+        "id": "card-001",
+        "last4": "4532",
+        "brand": 1
+      }
+    },
+    {
+      "id": "txn-005",
+      "cardId": "card-002",
+      "userId": "user-001",
+      "amount": 1200.00,
+      "description": "Restaurante El Buen Sabor",
+      "status": 1,
+      "statusName": "Approved",
+      "createdAt": "2026-01-08T20:30:00Z",
+      "card": {
+        "id": "card-002",
+        "last4": "8901",
+        "brand": 2
+      }
+    }
+  ],
+  "metadata": {
+    "statusCodes": {
+      "1": "Approved",
+      "2": "Declined"
+    }
+  }
+}

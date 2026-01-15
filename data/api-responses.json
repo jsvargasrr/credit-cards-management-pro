@@ -1,0 +1,117 @@
+{
+  "endpoints": {
+    "login": {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "request": {
+        "username": "demo",
+        "password": "demo123"
+      },
+      "response": {
+        "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+        "user": {
+          "id": "user-001",
+          "username": "demo",
+          "fullName": "Usuario Demo"
+        }
+      }
+    },
+    "getCards": {
+      "method": "GET",
+      "path": "/api/v1/cards",
+      "headers": {
+        "Authorization": "Bearer {accessToken}"
+      },
+      "response": {
+        "items": [
+          {
+            "id": "card-001",
+            "alias": "Tarjeta Principal",
+            "brand": 1,
+            "last4": "4532",
+            "creditLimit": 15000,
+            "availableCredit": 12500,
+            "status": 1
+          }
+        ]
+      }
+    },
+    "createCard": {
+      "method": "POST",
+      "path": "/api/v1/cards",
+      "request": {
+        "alias": "Nueva Tarjeta",
+        "brand": 1,
+        "creditLimit": 10000
+      },
+      "response": {
+        "id": "card-new",
+        "alias": "Nueva Tarjeta",
+        "brand": 1,
+        "last4": "1234",
+        "creditLimit": 10000,
+        "availableCredit": 10000,
+        "status": 1
+      }
+    },
+    "createPayment": {
+      "method": "POST",
+      "path": "/api/v1/payments",
+      "headers": {
+        "Authorization": "Bearer {accessToken}",
+        "Idempotency-Key": "uuid-v4"
+      },
+      "request": {
+        "cardId": "card-001",
+        "amount": 100.00,
+        "description": "Pago de prueba"
+      },
+      "response": {
+        "id": "txn-new",
+        "cardId": "card-001",
+        "amount": 100.00,
+        "description": "Pago de prueba",
+        "status": 1,
+        "createdAt": "2026-01-15T12:00:00Z"
+      }
+    },
+    "getTransactions": {
+      "method": "GET",
+      "path": "/api/v1/transactions",
+      "queryParams": {
+        "page": 1,
+        "limit": 10,
+        "cardId": "optional",
+        "status": "optional (1=Approved, 2=Declined)"
+      },
+      "response": {
+        "items": [],
+        "total": 0,
+        "page": 1,
+        "limit": 10,
+        "totalPages": 0
+      }
+    }
+  },
+  "errorResponses": {
+    "401": {
+      "message": "Unauthorized - Token expired or invalid"
+    },
+    "403": {
+      "message": "Forbidden - Insufficient permissions"
+    },
+    "404": {
+      "message": "Resource not found"
+    },
+    "422": {
+      "message": "Validation error",
+      "errors": [
+        {
+          "field": "amount",
+          "message": "Amount must be greater than 0"
+        }
+      ]
+    }
+  }
+}

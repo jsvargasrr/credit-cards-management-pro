@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "id": "user-001",
+      "username": "demo",
+      "fullName": "Usuario Demo",
+      "email": "demo@example.com",
+      "createdAt": "2024-01-01T00:00:00Z"
+    }
+  ],
+  "authentication": {
+    "tokenType": "Bearer",
+    "accessTokenExpiry": "1h",
+    "refreshTokenExpiry": "7d"
+  }
+}

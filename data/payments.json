@@ -1,0 +1,32 @@
+{
+  "payments": [
+    {
+      "id": "pay-001",
+      "cardId": "card-001",
+      "amount": 1500.00,
+      "description": "Pago de servicios - Electricidad",
+      "idempotencyKey": "idem-key-001",
+      "status": "completed",
+      "createdAt": "2026-01-15T10:30:00Z"
+    },
+    {
+      "id": "pay-002",
+      "cardId": "card-002",
+      "amount": 250.50,
+      "description": "Compra en Amazon",
+      "idempotencyKey": "idem-key-002",
+      "status": "completed",
+      "createdAt": "2026-01-14T15:45:00Z"
+    }
+  ],
+  "paymentRequest": {
+    "requiredFields": ["cardId", "amount", "description"],
+    "headers": {
+      "Idempotency-Key": "UUID v4 unique per request"
+    },
+    "validation": {
+      "amount": "Must be greater than 0",
+      "cardId": "Must be an active card"
+    }
+  }
+}
